@@ -1,0 +1,16 @@
+# Environments
+.env
+
+# Database
+*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+.gemini/
+.system_generated/
+*.log

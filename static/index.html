@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkWeb AI — Modern Site Generator & Deployer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0c14;
+            --bg-panel: rgba(16, 20, 35, 0.65);
+            --bg-card: rgba(22, 28, 48, 0.4);
+            --border-glow: rgba(99, 102, 241, 0.1);
+            --border-glow-active: rgba(139, 92, 246, 0.3);
+            --primary-accent: #6366f1;
+            --secondary-accent: #8b5cf6;
+            --gradient-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            --gradient-card-hover: linear-gradient(135deg, rgba(99, 102, 241, 0.04) 0%, rgba(139, 92, 246, 0.04) 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-success: #10b981;
+            --text-error: #ef4444;
+            --text-warning: #f59e0b;
+            --font-headings: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 100% 50%, rgba(217, 70, 239, 0.03) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Sleek Modern Header */
+        header {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            padding: 1.25rem 2.5rem;
+            background: var(--bg-panel);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            gap: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            opacity: 0.2;
+        }
+
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-mark {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+            font-family: var(--font-headings);
+            position: relative;
+        }
+
+        .logo-mark::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 14px;
+            background: var(--gradient-accent);
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(4px);
+        }
+
+        .header-text h1 {
+            font-family: var(--font-headings);
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-text p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 400;
+            margin-top: 0.1rem;
+        }
+
+        /* Server Status Badge */
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.5rem 1.15rem;
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-success);
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.05);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--text-success);
+            animation: pulse 2s infinite;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 1.25rem 1.75rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.02);
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            border-color: rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px);
+            background: rgba(16, 20, 35, 0.75);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .stat-val {
+            font-size: 1.65rem;
+            font-family: var(--font-headings);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Two Column Workspace Layout */
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .workspace {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 28px;
+            padding: 2.25rem;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.12);
+        }
+
+        .section-title {
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .section-title svg {
+            width: 24px;
+            height: 24px;
+            color: var(--secondary-accent);
+            filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.3));
+        }
+
+        /* Template Grid Selector */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .template-option {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-option::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-card-hover);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .template-option:hover {
+            border-color: rgba(129, 140, 248, 0.15);
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .template-option:hover::before {
+            opacity: 1;
+        }
+
+        .template-option svg {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 0.85rem;
+            transition: var(--transition-smooth);
+            stroke: var(--text-muted);
+            fill: none;
+            stroke-width: 1.5;
+            z-index: 1;
+        }
+
+        .template-option span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .template-option:hover svg {
+            transform: translateY(-2px) scale(1.05);
+            stroke: var(--primary-accent);
+        }
+
+        .template-option.active {
+            background: rgba(99, 102, 241, 0.06);
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .template-option.active svg {
+            stroke: #a78bfa;
+            filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.6));
+        }
+
+        .template-option.active span {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Inputs & Textareas */
+        .input-group {
+            margin-bottom: 1.75rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            background: rgba(5, 6, 10, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 1.15rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        textarea:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), inset 0 2px 8px rgba(0, 0, 0, 0.4);
+            background: rgba(5, 6, 10, 0.75);
+        }
+
+        /* Advanced Settings Collapsible Accordion */
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 1.15rem 1.35rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            user-select: none;
+            transition: var(--transition-smooth);
+            margin-bottom: 1.25rem;
+        }
+
+        .accordion-header:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-1px);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 1.5rem;
+            background: rgba(5, 6, 10, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            margin-bottom: 1.75rem;
+            animation: slideDown 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-content.show {
+            display: block;
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid-inputs {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .full-width-field {
+                grid-column: span 2;
+            }
+        }
+
+        .field-input {
+            width: 100%;
+            background: rgba(5, 6, 10, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 0.85rem 1.15rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .field-input:focus {
+            border-color: var(--secondary-accent);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15), inset 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .credentials-tip {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 1.25rem;
+            line-height: 1.55;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.95rem 1.15rem;
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.1);
+            border-radius: 12px;
+        }
+
+        .credentials-tip svg {
+            width: 18px;
+            height: 18px;
+            color: var(--text-warning);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Action Buttons */
+        .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--gradient-accent);
+            border: none;
+            border-radius: 18px;
+            color: #ffffff;
+            font-family: var(--font-headings);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .btn-submit:hover:not(:disabled)::after {
+            transform: translateX(100%);
+            transition: 0.6s;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.45), 0 0 15px rgba(139, 92, 246, 0.3);
+            filter: brightness(1.05);
+        }
+
+        .btn-submit:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Live Progress Panel */
+        .progress-card {
+            display: none;
+            margin-bottom: 2.5rem;
+            background: rgba(16, 20, 35, 0.85);
+            border: 1px solid var(--border-glow);
+            animation: fadeIn 0.45s ease-out;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.05);
+        }
+
+        .progress-steps {
+            list-style: none;
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            background: rgba(255, 255, 255, 0.005);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            padding: 0.95rem 1.25rem;
+            border-radius: 16px;
+        }
+
+        .step-item.active {
+            color: var(--text-main);
+            font-weight: 500;
+            border-color: rgba(139, 92, 246, 0.25);
+            background: rgba(139, 92, 246, 0.03);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.05);
+        }
+
+        .step-item.completed {
+            color: var(--text-success);
+            border-color: rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.02);
+        }
+
+        .step-item.failed {
+            color: var(--text-error);
+            border-color: rgba(239, 68, 68, 0.2);
+            background: rgba(239, 68, 68, 0.02);
+        }
+
+        .step-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .step-item.active .step-dot {
+            border-color: var(--secondary-accent);
+            background: rgba(139, 92, 246, 0.15);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+            color: var(--text-main);
+        }
+
+        .step-item.completed .step-dot {
+            border-color: var(--text-success);
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--text-success);
+        }
+
+        .step-item.failed .step-dot {
+            border-color: var(--text-error);
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--text-error);
+        }
+
+        .spinner {
+            width: 12px;
+            height: 12px;
+            border: 2.5px solid var(--secondary-accent);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* Success Results Panel */
+        .result-panel {
+            display: none;
+            margin-top: 1.75rem;
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 20px;
+            padding: 1.5rem;
+            animation: fadeIn 0.45s ease-out;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05);
+        }
+
+        .result-header {
+            color: var(--text-success);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-headings);
+        }
+
+        .link-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-top: 1.25rem;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 0.95rem 1.25rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .link-btn svg {
+            width: 16px;
+            height: 16px;
+            color: var(--secondary-accent);
+            transition: var(--transition-smooth);
+        }
+
+        .link-btn:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* History Section */
+        .history-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .btn-refresh {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            color: var(--text-muted);
+            padding: 0.6rem 1.15rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-refresh:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-1px);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .history-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 22px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.02);
+        }
+
+        .history-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .history-card:hover {
+            border-color: rgba(139, 92, 246, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .history-card:hover::before {
+            background: var(--gradient-accent);
+        }
+
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .badge-template {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            background: rgba(139, 92, 246, 0.12);
+            color: #d8b4fe;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .badge-status {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .status-generating,
+        .status-committing,
+        .status-deploying {
+            background: rgba(245, 158, 11, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+
+        .status-failed {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        .history-prompt {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--text-main);
+            margin-bottom: 1.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-weight: 400;
+        }
+
+        .history-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 0.65rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .history-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.55rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: var(--transition-smooth);
+        }
+
+        .history-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .history-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sleek Modern Header -->
+        <header>
+            <div class="header-brand">
+                <div class="logo-mark">S</div>
+                <div class="header-text">
+                    <h1>SparkWeb AI</h1>
+                    <p>Generate, build, and deploy stunning sites instantly</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                System Operational
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Projects</span>
+                <span class="stat-val" id="stat-total">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Success Rate</span>
+                <span class="stat-val" id="stat-success-rate">0%</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Completed</span>
+                <span class="stat-val" id="stat-success" style="color: var(--text-success)">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Failed</span>
+                <span class="stat-val" id="stat-failed" style="color: var(--text-error)">0</span>
+            </div>
+        </div>
+
+        <!-- Two Column Main Workspace -->
+        <div class="workspace">
+            <!-- Left Column: Settings & Prompts -->
+            <div class="card">
+                <div class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="9" rx="1" />
+                        <rect x="14" y="3" width="7" height="5" rx="1" />
+                        <rect x="14" y="12" width="7" height="9" rx="1" />
+                        <rect x="3" y="16" width="7" height="5" rx="1" />
+                    </svg>
+                    1. Application Template
+                </div>
+
+                <div class="template-grid">
+                    <div class="template-option active" data-template="portfolio">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                            <circle cx="12" cy="13" r="4" />
+                        </svg>
+                        <span>Portfolio</span>
+                    </div>
+                    <div class="template-option" data-template="startup">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                        <span>Startup</span>
+                    </div>
+                    <div class="template-option" data-template="resume">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                        <span>Resume</span>
+                    </div>
+                    <div class="template-option" data-template="showcase">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                        <span>Showcase</span>
+                    </div>
+                    <div class="template-option" data-template="blog">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                        <span>Blog</span>
+                    </div>
+                    <div class="template-option" data-template="custom">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.76z" />
+                        </svg>
+                        <span>Custom App</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                        2. Website Concept
+                    </div>
+                    <textarea id="prompt"
+                        placeholder="Describe layout details, features, colors, visual sections, and custom functionalities (e.g. 'SaaS landing page with sticky nav, dynamic pricing cards, testimonial slider, dark theme')."></textarea>
+                </div>
+
+                <!-- Advanced Settings override -->
+                <div class="accordion-header" id="adv-toggle">
+                    <span>⚙️ Credentials & API Keys</span>
+                    <span id="chevron">▼</span>
+                </div>
+
+                <div class="accordion-content" id="adv-content">
+                    <div class="grid-inputs">
+                        <div class="input-group">
+                            <label for="github-username">GitHub Username</label>
+                            <input type="text" id="github-username" class="field-input" placeholder="e.g. Octocat">
+                        </div>
+                        <div class="input-group">
+                            <label for="github-token">GitHub Token (PAT)</label>
+                            <input type="password" id="github-token" class="field-input" placeholder="ghp_xxxxxxxxxxxxxxxx">
+                        </div>
+                        <div class="input-group full-width-field">
+                            <label for="openai-api-key">OpenAI API Key</label>
+                            <input type="password" id="openai-api-key" class="field-input" placeholder="sk-xxxxxxxxxxxxxxxx">
+                        </div>
+                        <div class="input-group full-width-field">
+                            <label for="gemini-api-key">Gemini API Key</label>
+                            <input type="password" id="gemini-api-key" class="field-input" placeholder="AIzaSyxxxxxxxxxxxxxxxx">
+                        </div>
+                        <div class="input-group">
+                            <label for="openai-base-url">API Base URL (Optional)</label>
+                            <input type="text" id="openai-base-url" class="field-input" placeholder="e.g. https://api.openai.com/v1">
+                        </div>
+                        <div class="input-group">
+                            <label for="openai-model">LLM Model Name (Optional)</label>
+                            <input type="text" id="openai-model" class="field-input" placeholder="e.g. gpt-4o-mini">
+                        </div>
+                    </div>
+                    <div class="credentials-tip">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        Keys are kept in your browser. If OpenAI/Gemini keys are omitted, SparkWeb AI defaults to free generation via <strong>GitHub Models API</strong> using your GitHub PAT!
+                    </div>
+                </div>
+
+                <button class="btn-submit" id="btn-generate">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Generate & Deploy Website
+                </button>
+            </div>
+
+            <!-- Right Column: Status & History -->
+            <div>
+                <!-- Deployment Progress Monitor -->
+                <div class="card progress-card" id="progress-panel">
+                    <div class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        Deployment Status: <span id="current-stage-title" style="color:var(--secondary-accent); margin-left: 5px;">Queued</span>
+                    </div>
+
+                    <ul class="progress-steps">
+                        <li class="step-item" id="step-llm">
+                            <span class="step-dot">1</span>
+                            <span>Generating code layout using LLM...</span>
+                        </li>
+                        <li class="step-item" id="step-repo">
+                            <span class="step-dot">2</span>
+                            <span>Initializing GitHub Repository...</span>
+                        </li>
+                        <li class="step-item" id="step-commit">
+                            <span class="step-dot">3</span>
+                            <span>Committing files and assets...</span>
+                        </li>
+                        <li class="step-item" id="step-pages">
+                            <span class="step-dot">4</span>
+                            <span>Configuring GitHub Pages deployment...</span>
+                        </li>
+                    </ul>
+
+                    <div class="result-panel" id="result-panel">
+                        <div class="result-header">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Deployment Completed Successfully!
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Your site will be live in 1-2 minutes once the GitHub Pages build finishes.
+                        </p>
+                        <div class="link-grid">
+                            <a href="#" target="_blank" class="link-btn" id="link-pages">
+                                <span>🚀 Open Live Web Application</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                    <polyline points="15 3 21 3 21 9" />
+                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                </svg>
+                            </a>
+                            <a href="#" target="_blank" class="link-btn" id="link-repo">
+                                <span>💻 View GitHub Source Repository</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div id="error-panel" style="display:none; color:var(--text-error); margin-top:1.5rem; padding:1rem; border:1px solid rgba(239,68,68,0.15); border-radius:12px; background:rgba(239,68,68,0.03); font-size:0.85rem; line-height:1.45; word-break:break-all;">
+                    </div>
+                </div>
+
+                <!-- Generation History -->
+                <div class="history-section">
+                    <div class="history-title-row">
+                        <div class="section-title" style="margin-bottom: 0;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Deployments log
+                        </div>
+                        <button class="btn-refresh" id="btn-refresh">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67" />
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="history-grid" id="history-grid">
+                        <p style="color:var(--text-muted); font-size:0.85rem;" id="history-empty">No generations logged yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedTemplate = 'portfolio';
+
+        // Elements
+        const templateOptions = document.querySelectorAll('.template-option');
+        const promptInput = document.getElementById('prompt');
+        const btnGenerate = document.getElementById('btn-generate');
+        const advToggle = document.getElementById('adv-toggle');
+        const advContent = document.getElementById('adv-content');
+        const chevron = document.getElementById('chevron');
+
+        const usernameInput = document.getElementById('github-username');
+        const tokenInput = document.getElementById('github-token');
+        const openaiInput = document.getElementById('openai-api-key');
+        const geminiInput = document.getElementById('gemini-api-key');
+        const baseUrlInput = document.getElementById('openai-base-url');
+        const modelInput = document.getElementById('openai-model');
+
+        const progressPanel = document.getElementById('progress-panel');
+        const stageTitle = document.getElementById('current-stage-title');
+        const stepLlm = document.getElementById('step-llm');
+        const stepRepo = document.getElementById('step-repo');
+        const stepCommit = document.getElementById('step-commit');
+        const stepPages = document.getElementById('step-pages');
+
+        const resultPanel = document.getElementById('result-panel');
+        const errorPanel = document.getElementById('error-panel');
+        const linkPages = document.getElementById('link-pages');
+        const linkRepo = document.getElementById('link-repo');
+
+        const historyGrid = document.getElementById('history-grid');
+        const btnRefresh = document.getElementById('btn-refresh');
+
+        // Load credentials from localStorage if saved
+        document.addEventListener('DOMContentLoaded', () => {
+            usernameInput.value = localStorage.getItem('git_username') || '';
+            tokenInput.value = localStorage.getItem('git_token') || '';
+            openaiInput.value = localStorage.getItem('openai_key') || '';
+            geminiInput.value = localStorage.getItem('gemini_key') || '';
+            baseUrlInput.value = localStorage.getItem('openai_base_url') || '';
+            modelInput.value = localStorage.getItem('openai_model') || '';
+            loadHistory();
+        });
+
+        // Template Selection
+        templateOptions.forEach(opt => {
+            opt.addEventListener('click', () => {
+                templateOptions.forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                selectedTemplate = opt.getAttribute('data-template');
+            });
+        });
+
+        // Accordion toggle
+        advToggle.addEventListener('click', () => {
+            const isVisible = advContent.classList.contains('show');
+            if (isVisible) {
+                advContent.classList.remove('show');
+                chevron.textContent = '▼';
+            } else {
+                advContent.classList.add('show');
+                chevron.textContent = '▲';
+            }
+        });
+
+        // Save inputs to localStorage on update
+        usernameInput.addEventListener('change', () => localStorage.setItem('git_username', usernameInput.value));
+        tokenInput.addEventListener('change', () => localStorage.setItem('git_token', tokenInput.value));
+        openaiInput.addEventListener('change', () => localStorage.setItem('openai_key', openaiInput.value));
+        geminiInput.addEventListener('change', () => localStorage.setItem('gemini_key', geminiInput.value));
+        baseUrlInput.addEventListener('change', () => localStorage.setItem('openai_base_url', baseUrlInput.value));
+        modelInput.addEventListener('change', () => localStorage.setItem('openai_model', modelInput.value));
+
+        // Submit generation task
+        btnGenerate.addEventListener('click', async () => {
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                alert('Please describe your website design first!');
+                promptInput.focus();
+                return;
+            }
+
+            // Lock elements
+            btnGenerate.disabled = true;
+
+            // Show & Reset Progress monitor
+            progressPanel.style.display = 'block';
+            resultPanel.style.display = 'none';
+            errorPanel.style.display = 'none';
+            resetSteps();
+
+            // Collect params
+            const payload = {
+                prompt: prompt,
+                template: selectedTemplate,
+                github_username: usernameInput.value.trim() || null,
+                github_token: tokenInput.value.trim() || null,
+                openai_api_key: openaiInput.value.trim() || null,
+                openai_base_url: baseUrlInput.value.trim() || null,
+                openai_model: modelInput.value.trim() || null,
+                gemini_api_key: geminiInput.value.trim() || null
+            };
+
+            updateStepStatus(stepLlm, 'active');
+            stageTitle.textContent = 'Generating code';
+
+            try {
+                const response = await fetch('/api-endpoint', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Generation failed on submission.');
+                }
+
+                const genId = data.generation_id;
+
+                if (data.status === 'success') {
+                    // Sync finished successfully on submission (direct return)
+                    setStepCompleted(stepLlm);
+                    setStepCompleted(stepRepo);
+                    setStepCompleted(stepCommit);
+                    setStepCompleted(stepPages);
+                    stageTitle.textContent = 'Success!';
+                    stageTitle.style.color = 'var(--text-success)';
+
+                    linkPages.href = data.github_pages_url;
+                    linkRepo.href = data.repository_url;
+                    resultPanel.style.display = 'block';
+
+                    loadHistory();
+                    unlockGenerateBtn();
+                } else if (data.status === 'failed') {
+                    throw new Error(data.message || 'Deployment failed.');
+                } else {
+                    // Async queue
+                    stageTitle.textContent = 'Monitoring status';
+                    pollStatus(genId);
+                }
+            } catch (err) {
+                stageTitle.textContent = 'Failed';
+                stageTitle.style.color = 'var(--text-error)';
+
+                // Mark active step as failed
+                const activeStep = document.querySelector('.step-item.active');
+                if (activeStep) updateStepStatus(activeStep, 'failed');
+
+                errorPanel.textContent = err.message;
+                errorPanel.style.display = 'block';
+                unlockGenerateBtn();
+                loadHistory();
+            }
+        });
+
+        btnRefresh.addEventListener('click', loadHistory);
+
+        function resetSteps() {
+            [stepLlm, stepRepo, stepCommit, stepPages].forEach(step => {
+                step.className = 'step-item';
+                const dot = step.querySelector('.step-dot');
+                dot.innerHTML = step.id === 'step-llm' ? '1' : step.id === 'step-repo' ? '2' : step.id === 'step-commit' ? '3' : '4';
+            });
+            stageTitle.style.color = 'var(--secondary-accent)';
+        }
+
+        function updateStepStatus(stepElement, state) {
+            stepElement.className = `step-item ${state}`;
+            const dot = stepElement.querySelector('.step-dot');
+            if (state === 'active') {
+                dot.innerHTML = '<div class="spinner"></div>';
+            } else if (state === 'completed') {
+                dot.innerHTML = '✓';
+            } else if (state === 'failed') {
+                dot.innerHTML = '✗';
+            }
+        }
+
+        function setStepCompleted(stepElement) {
+            updateStepStatus(stepElement, 'completed');
+        }
+
+        function unlockGenerateBtn() {
+            btnGenerate.disabled = false;
+        }
+
+        // Poll execution status
+        async function pollStatus(genId) {
+            const maxPolls = 100;
+            let polls = 0;
+
+            const interval = setInterval(async () => {
+                polls++;
+                if (polls > maxPolls) {
+                    clearInterval(interval);
+                    showError('Monitoring timeout. Check repository links directly.');
+                    unlockGenerateBtn();
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`/status/${genId}`);
+                    if (!res.ok) throw new Error('Could not pull generation status.');
+
+                    const data = await res.json();
+                    const status = data.status;
+
+                    if (status === 'generating') {
+                        updateStepStatus(stepLlm, 'active');
+                        stageTitle.textContent = 'Generating layout';
+                    } else if (status === 'committing') {
+                        setStepCompleted(stepLlm);
+                        updateStepStatus(stepRepo, 'active');
+                        updateStepStatus(stepCommit, 'active');
+                        stageTitle.textContent = 'Pushing files';
+                    } else if (status === 'deploying') {
+                        setStepCompleted(stepLlm);
+                        setStepCompleted(stepRepo);
+                        setStepCompleted(stepCommit);
+                        updateStepStatus(stepPages, 'active');
+                        stageTitle.textContent = 'Configuring pages';
+                    } else if (status === 'success') {
+                        clearInterval(interval);
+                        setStepCompleted(stepLlm);
+                        setStepCompleted(stepRepo);
+                        setStepCompleted(stepCommit);
+                        setStepCompleted(stepPages);
+
+                        stageTitle.textContent = 'Success!';
+                        stageTitle.style.color = 'var(--text-success)';
+
+                        linkPages.href = data.github_pages_url;
+                        linkRepo.href = data.repository_url;
+                        resultPanel.style.display = 'block';
+
+                        unlockGenerateBtn();
+                        loadHistory();
+                    } else if (status === 'failed') {
+                        clearInterval(interval);
+                        const active = document.querySelector('.step-item.active');
+                        if (active) updateStepStatus(active, 'failed');
+
+                        throw new Error(data.error_message || 'Process terminated with failure.');
+                    }
+                } catch (err) {
+                    clearInterval(interval);
+                    stageTitle.textContent = 'Failed';
+                    stageTitle.style.color = 'var(--text-error)';
+                    showError(err.message);
+                    unlockGenerateBtn();
+                    loadHistory();
+                }
+            }, 2000);
+        }
+
+        function showError(msg) {
+            errorPanel.textContent = `Error: ${msg}`;
+            errorPanel.style.display = 'block';
+        }
+
+        // Fetch & render stats and history log
+        async function loadHistory() {
+            try {
+                const res = await fetch('/generations');
+                if (!res.ok) return;
+                const list = await res.json();
+
+                // Update Stats dynamically
+                const totalCount = list.length;
+                const successCount = list.filter(item => item.status === 'success').length;
+                const failedCount = list.filter(item => item.status === 'failed').length;
+                const successRate = totalCount > 0 ? Math.round((successCount / totalCount) * 100) : 0;
+
+                document.getElementById('stat-total').textContent = totalCount;
+                document.getElementById('stat-success-rate').textContent = `${successRate}%`;
+                document.getElementById('stat-success').textContent = successCount;
+                document.getElementById('stat-failed').textContent = failedCount;
+
+                if (list.length === 0) {
+                    historyGrid.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;" id="history-empty">No generations logged yet.</p>';
+                    return;
+                }
+
+                historyGrid.innerHTML = '';
+
+                list.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'history-card';
+
+                    const time = new Date(item.created_at).toLocaleString();
+                    const statusClass = `status-${item.status}`;
+
+                    let actionsHtml = '';
+                    if (item.status === 'success') {
+                        actionsHtml = `
+                            <a href="${item.github_pages_url}" target="_blank" class="history-btn">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                                Open App
+                            </a>
+                            <a href="${item.repository_url}" target="_blank" class="history-btn">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                Code
+                            </a>
+                        `;
+                    } else if (item.status === 'failed') {
+                        actionsHtml = `
+                            <div style="font-size:0.75rem; color:var(--text-error); padding: 0.25rem 0.5rem; width:100%; word-break:break-all; border-top: 1px solid rgba(255,255,255,0.03); margin-top: 0.5rem; padding-top: 0.5rem;">
+                                ⚠️ ${item.error_message || 'Deployment error'}
+                            </div>
+                        `;
+                    } else {
+                        actionsHtml = `
+                            <div style="font-size:0.75rem; color:var(--secondary-accent); padding:0.25rem 0.5rem; display:flex; align-items:center; gap:0.4rem; border-top: 1px solid rgba(255,255,255,0.03); margin-top: 0.5rem; padding-top: 0.5rem;">
+                                <div class="spinner" style="width:12px; height:12px;"></div> Generating layout...
+                            </div>
+                        `;
+                        pollStatus(item.generation_id);
+                    }
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="history-meta">
+                                <span class="badge-template">${item.template_type}</span>
+                                <span class="badge-status ${statusClass}">${item.status}</span>
+                            </div>
+                            <div class="history-prompt">${escapeHtml(item.prompt)}</div>
+                        </div>
+                        <div>
+                            <div class="history-time">${time}</div>
+                            <div class="history-actions">
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                    `;
+                    historyGrid.appendChild(card);
+                });
+            } catch (err) {
+                console.error('Failed to load history:', err);
+            }
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+
+</html>
