@@ -1,6 +1,6 @@
-# AI-Powered Website Generator API
+# SparkWeb AI — Web Application Builder & Deployer
 
-A production-ready, webhook-compatible FastAPI server that takes natural language prompts and templates, dynamically generates web application code using advanced LLMs (OpenAI / AI Pipe), automatically creates GitHub repositories, pushes the code, deploys the site to GitHub Pages, and returns the public URLs.
+A premium, professional, webhook-compatible FastAPI server that takes natural language prompts and templates, dynamically generates web application code using advanced LLMs, automatically creates GitHub repositories, pushes the code, deploys the site to GitHub Pages, and returns the public URLs.
 
 Designed with robust persistence tracking via SQLite and built to be deployed on Vercel or locally.
 
